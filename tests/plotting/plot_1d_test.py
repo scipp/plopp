@@ -737,3 +737,11 @@ def test_plot_data_with_all_nans_does_not_raise(logy):
 def test_hide_log_buttons(hide_log_buttons):
     da = data_array(ndim=1)
     da.plot(hide_log_buttons=hide_log_buttons)
+
+
+def test_plot_empty_range_log_scale_None_unit():
+    da = sc.DataArray(
+        sc.array(dims=['x'], values=[2.0, 2.0, 2.0], unit=None),
+        coords={'x': sc.arange('x', 3.0)},
+    )
+    pp.plot(da, logy=True)
