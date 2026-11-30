@@ -93,12 +93,19 @@ def residuals(
         for a in main_data_nodes
     ]
 
-    main_fig = linefigure(
-        *[*main_data_nodes, reference_node], ax=main_ax, **plot_kwargs
+    main_fig = linefigure(*main_data_nodes, ax=main_ax, **plot_kwargs)
+    ref_fig = linefigure(
+        reference_node,
+        ax=main_ax,
+        **{
+            **plot_kwargs,
+            **{"ls": "solid", "marker": None, "color": "gray", "zorder": -float("inf")},
+        },
     )
     main_fig.canvas._logx_button.alpha = 0.0
+    ref_fig.canvas._logx_button.alpha = 0.0
     linefigure(*diff_nodes, ax=res_ax, **plot_kwargs)
-    res_ax.axhline(0, color='gray', linestyle='--', linewidth=1)
+    res_ax.axhline(0, color='gray', linestyle='--', linewidth=1, zorder=-float("inf"))
     main_ax.set_xlabel('')
 
     return main_fig
