@@ -131,7 +131,9 @@ def plot(
     ymin:
         Lower limit for y-axis.
     **kwargs:
-        All other kwargs are forwarded to the underlying plotting library.
+        All other kwargs are forwarded to the underlying plotting library. Style
+        kwargs can also be provided as dictionaries to style each input separately,
+        e.g. ``pp.plot({'a': a, 'b': b}, ls={'a': 'solid', 'b': 'dashed'})``.
 
     Returns
     -------
