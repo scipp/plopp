@@ -124,5 +124,8 @@ def fix_empty_range(
                 dx = sc.scalar(0.5 * abs(lower.value), unit=unit)
                 return (lower - dx, upper + dx)
             else:
-                dx = sc.scalar(10.0, unit="")
-                return (lower / dx, upper * dx)
+                dx = 10.0
+                return (
+                    sc.scalar(lower.value / dx, unit=unit),
+                    sc.scalar(upper.value * dx, unit=unit),
+                )
