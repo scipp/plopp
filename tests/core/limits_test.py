@@ -133,9 +133,10 @@ def test_find_limits_datetime():
 
 
 @pytest.mark.parametrize("scale", ["linear", "log"])
-def test_fix_empty_range(scale):
-    a = sc.scalar(5.0, unit='m')
-    b = sc.scalar(10.0, unit='m')
+@pytest.mark.parametrize('unit', ['m', '', None])
+def test_fix_empty_range_does_nothing_for_non_empty_range(scale, unit):
+    a = sc.scalar(5.0, unit=unit)
+    b = sc.scalar(10.0, unit=unit)
     lims = fix_empty_range((a, b), scale=scale)
     assert sc.identical(lims[0], a)
     assert sc.identical(lims[1], b)
@@ -152,18 +153,20 @@ def test_fix_empty_range_same_values(unit):
     assert sc.identical(lims[1], sc.scalar(-2.5, unit=unit))
 
 
-def test_fix_empty_range_zeros_values():
-    a = sc.scalar(0.0, unit='m')
+@pytest.mark.parametrize('unit', ['m', '', None])
+def test_fix_empty_range_zeros_values(unit):
+    a = sc.scalar(0.0, unit=unit)
     lims = fix_empty_range((a, a), scale='linear')
-    assert sc.identical(lims[0], sc.scalar(-0.5, unit='m'))
-    assert sc.identical(lims[1], sc.scalar(0.5, unit='m'))
+    assert sc.identical(lims[0], sc.scalar(-0.5, unit=unit))
+    assert sc.identical(lims[1], sc.scalar(0.5, unit=unit))
 
 
-def test_fix_empty_range_all_nans():
-    a = sc.scalar(np.nan, unit='m')
+@pytest.mark.parametrize('unit', ['m', '', None])
+def test_fix_empty_range_all_nans(unit):
+    a = sc.scalar(np.nan, unit=unit)
     lims = fix_empty_range((a, a), scale='linear')
-    assert sc.identical(lims[0], sc.scalar(-0.5, unit='m'))
-    assert sc.identical(lims[1], sc.scalar(0.5, unit='m'))
+    assert sc.identical(lims[0], sc.scalar(-0.5, unit=unit))
+    assert sc.identical(lims[1], sc.scalar(0.5, unit=unit))
 
 
 @pytest.mark.parametrize('unit', ['m', '', None])
@@ -174,25 +177,28 @@ def test_fix_empty_range_same_values_log(unit):
     assert sc.identical(lims[1], sc.scalar(50.0, unit=unit))
 
 
-def test_fix_empty_range_zeros_values_log():
-    a = sc.scalar(0.0, unit='m')
+@pytest.mark.parametrize('unit', ['m', '', None])
+def test_fix_empty_range_zeros_values_log(unit):
+    a = sc.scalar(0.0, unit=unit)
     lims = fix_empty_range((a, a), scale='log')
-    assert sc.identical(lims[0], sc.scalar(0.1, unit='m'))
-    assert sc.identical(lims[1], sc.scalar(10.0, unit='m'))
+    assert sc.identical(lims[0], sc.scalar(0.1, unit=unit))
+    assert sc.identical(lims[1], sc.scalar(10.0, unit=unit))
 
 
-def test_fix_empty_range_all_nans_log():
-    a = sc.scalar(np.nan, unit='m')
+@pytest.mark.parametrize('unit', ['m', '', None])
+def test_fix_empty_range_all_nans_log(unit):
+    a = sc.scalar(np.nan, unit=unit)
     lims = fix_empty_range((a, a), scale='log')
-    assert sc.identical(lims[0], sc.scalar(0.1, unit='m'))
-    assert sc.identical(lims[1], sc.scalar(10.0, unit='m'))
+    assert sc.identical(lims[0], sc.scalar(0.1, unit=unit))
+    assert sc.identical(lims[1], sc.scalar(10.0, unit=unit))
 
 
-def test_fix_empty_range_raises_with_different_units():
+@pytest.mark.parametrize("scale", ["linear", "log"])
+def test_fix_empty_range_raises_with_different_units(scale):
     a = sc.scalar(5.0, unit='m')
     b = sc.scalar(10.0, unit='s')
     with pytest.raises(ValueError, match="different units"):
-        fix_empty_range((a, b), scale='linear')
+        fix_empty_range((a, b), scale=scale)
 
 
 def test_fix_empty_range_raises_with_unsupported_scale():
