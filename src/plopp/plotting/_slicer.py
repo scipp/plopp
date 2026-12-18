@@ -197,6 +197,10 @@ class SlicerPlot:
         by default.
     **kwargs:
         The additional arguments are forwarded to the underlying 1D or 2D figures.
+        For 1D figures with multiple lines, a style kwarg can also be given
+        as a dict mapping line names to values, to style each line
+        separately, e.g. ``color={'a': 'red', 'b': 'blue'}``. A plain
+        (non-dict) value applies to all lines.
     """
 
     def __init__(
