@@ -132,6 +132,10 @@ def plot(
         Lower limit for y-axis.
     **kwargs:
         All other kwargs are forwarded to the underlying plotting library.
+        When plotting multiple lines, a style kwarg can also be given as a
+        dict mapping line names to values, to style each line separately,
+        e.g. ``color={'a': 'red', 'b': 'blue'}`` colors line ``'a'`` red
+        and line ``'b'`` blue. A plain (non-dict) value applies to all lines.
 
     Returns
     -------
